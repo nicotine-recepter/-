@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>青春豬頭少年 聖地巡禮互動攻略｜湘南・藤澤・江之島・鎌倉・橫濱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln Style Tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-paper: #f9f7f2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --secondary-soft: #e2e8de;
+      --tertiary: #9e3b2b;
+      --tertiary-soft: #f3e2de;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-sea: #dce6e9;
+      --data-sea-line: #8fa6ae;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* 2. Shared Tokens */
+      --positive: #3e5e3a;
+      --warning: #8f6018;
+      --focus: #1c1b18;
+
+      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-xs) 0;
+      text-transform: uppercase;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+      line-height: 1.6;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) 0.375rem;
+      writing-mode: vertical-rl;
+      background-color: var(--surface-paper);
+      user-select: none;
+      line-height: 1.2;
+    }
+
+    /* Quick Jump Bar (inline sub-nav, not sticky) */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 36px;
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .jump-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .washi-card.moss-accent { border-left: var(--rule-moss-left); }
+    .washi-card.cinnabar-accent { border-left: var(--rule-cinnabar-left); }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.875rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Section Headings */
+    .section-block {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-desc {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-moss {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-moss:hover:not(:disabled) {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    /* Schematic Corridor Map */
+    .map-shell {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border-radius: 50%;
+    }
+    .legend-dot.all { background-color: var(--surface-container-high); border: 1.5px solid var(--outline); }
+    .legend-dot.selected { background-color: var(--tertiary); border: 1.5px solid var(--tertiary); }
+    .legend-line { width: 18px; height: 2px; background-color: var(--secondary); display: inline-block; }
+
+    .corridor-svg-wrap {
+      width: 100%;
+      min-height: 290px;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      overflow-x: auto;
+      padding: var(--space-sm);
+    }
+
+    .corridor-svg {
+      width: 100%;
+      min-width: 720px;
+      height: 270px;
+      display: block;
+    }
+
+    .map-node-group { cursor: pointer; }
+    .map-node-circle {
+      fill: var(--surface-paper);
+      stroke: var(--outline);
+      stroke-width: 1.75;
+      transition: transform var(--dur-micro) var(--ease-out), fill var(--dur-micro) var(--ease-out);
+    }
+    .map-node-group:hover .map-node-circle {
+      fill: var(--surface-container-high);
+    }
+    .map-node-group.is-selected .map-node-circle {
+      fill: var(--tertiary);
+      stroke: var(--tertiary);
+    }
+    .map-node-group.is-active-area .map-node-circle {
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+    }
+
+    .map-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+    }
+
+    /* Knowledge Base Explorer */
+    .filter-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-bottom: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-right: 2rem;
+    }
+    .field-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      background-color: var(--surface-paper);
+      border-color: var(--outline);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .chip-btn {
+      min-height: 38px;
+      padding: 0.35rem 0.75rem;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .chip-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    /* Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .spot-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-left-color var(--dur-micro) var(--ease-out);
+    }
+    .spot-card.is-selected {
+      background-color: var(--surface-paper);
+      border-left: 3px solid var(--tertiary);
+      border-color: var(--outline-variant);
+      border-left-color: var(--tertiary);
+    }
+
+    .spot-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.125rem 0.5rem;
+      border: var(--rule-linen);
+      background-color: var(--surface-paper);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+    }
+    .tag.series-tag {
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container);
+    }
+    .tag.cinnabar-tag {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      background-color: var(--tertiary-soft);
+    }
+
+    .spot-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.3;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .spot-jp {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .spot-summary {
+      margin: var(--space-sm) 0 0 0;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    .spot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .spot-detail-drawer {
+      background-color: var(--surface-paper);
+      border-top: var(--rule-sumi);
+      padding: var(--space-md);
+      margin-top: var(--space-xs);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .detail-block-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0 0 2px 0;
+    }
+    .detail-block-text {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    /* Itinerary Planner */
+    .planner-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .planner-controls {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .planner-actions {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .inline-feedback {
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 2px solid var(--positive);
+      background-color: var(--secondary-soft);
+      color: var(--positive);
+      display: none;
+    }
+    .inline-feedback.is-visible { display: block; }
+    .inline-feedback.is-warn {
+      border-left-color: var(--warning);
+      background-color: var(--surface-container);
+      color: var(--warning);
+    }
+
+    .timeline-panel {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .timeline-list {
+      display: grid;
+      gap: 0;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+      align-items: start;
+    }
+    .timeline-row:last-child { border-bottom: none; }
+
+    .time-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      display: grid;
+      gap: 2px;
+    }
+    .time-range {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .time-dur {
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .timeline-content {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .timeline-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .transit-connector {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      margin: 0 0 0 124px;
+      background-color: var(--surface-container-low);
+      border-left: 1px dashed var(--outline-variant);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .dur-adjust {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: var(--space-xl) var(--space-lg);
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .empty-state h3 {
+      font-family: var(--font-headline);
+      margin: 0;
+      font-size: 1.125rem;
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 55ch;
+    }
+
+    /* AI Advisor */
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .advisor-form {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .advisor-output {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .rag-hits {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .rag-hit-item {
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--rule-moss-left);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .advisor-prose {
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    .advisor-prose h4 {
+      font-family: var(--font-headline);
+      margin: var(--space-xs) 0 0 0;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      border-bottom: var(--rule-linen);
+      padding-bottom: 4px;
+    }
+    .advisor-prose ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .prompt-pack {
+      background-color: var(--surface-container);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      max-height: 240px;
+      margin: 0;
+    }
+
+    .helper-text {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .kpi-value-compact { font-size: 1.15rem; }
+    .rag-details-summary { cursor: pointer; padding: var(--space-xs) 0; }
+    .rag-details-body { display: grid; gap: var(--space-sm); margin-top: var(--space-sm); }
+    .rag-copy-status { margin-left: var(--space-sm); color: var(--positive); }
+    .full-span-empty { grid-column: 1 / -1; }
+    .inline-gap-start { margin-left: var(--space-xs); }
+    .key-notice-callout { border-left: var(--rule-moss-left); padding-left: var(--space-sm); }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .planner-layout, .advisor-grid, .filter-row {
+        grid-template-columns: 1fr;
+      }
+      .transit-connector { margin-left: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .masthead { grid-template-columns: 1fr; }
+      .seal-stamp { writing-mode: horizontal-tb; width: fit-content; padding: var(--space-xs) var(--space-sm); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .timeline-row { grid-template-columns: 1fr; gap: var(--space-xs); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Header Masthead -->
+    <header class="masthead">
+      <div>
+        <p class="kicker">SHONAN &amp; YOKOHAMA ANIME PILGRIMAGE ARCHIVE · 2026 EDITION</p>
+        <h1 class="display-title">青春豬頭少年 聖地巡禮互動攻略</h1>
+        <p class="subhead-moss">
+          沿著藤澤、鵠沼、江之島、七里濱、鎌倉至橫濱的海岸軌道，檢索動畫名場景與攝影取景指南，自動排程地理動線時間軸，並透過知識庫 AI 顧問生成客製化巡禮建議。
+        </p>
+        <nav class="jump-bar" aria-label="頁面主要區塊導覽">
+          <a class="jump-link" href="#corridor-section"><span class="jump-idx">01</span> 海岸軌道動線圖</a>
+          <a class="jump-link" href="#explorer-section"><span class="jump-idx">02</span> 聖地知識庫檢索</a>
+          <a class="jump-link" href="#planner-section"><span class="jump-idx">03</span> 互動式巡禮行程表</a>
+          <a class="jump-link" href="#advisor-section"><span class="jump-idx">04</span> AI 巡禮顧問（RAG）</a>
+        </nav>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">青ブタ巡禮錄</div>
+    </header>
+
+    <!-- KPI Summary Strip -->
+    <section class="kpi-grid" aria-label="巡禮概況統計">
+      <div class="washi-card">
+        <span class="mono-label">知識庫收錄聖地</span>
+        <span class="kpi-value" id="kpi-total-spots">20 處</span>
+        <span class="kpi-note">橫跨湘南與橫濱 6 大區域</span>
+      </div>
+      <div class="washi-card cinnabar-accent">
+        <span class="mono-label">已選入行程景點</span>
+        <span class="kpi-value" id="kpi-selected-count">0 處</span>
+        <span class="kpi-note" id="kpi-selected-areas">尚未勾選景點</span>
+      </div>
+      <div class="washi-card moss-accent">
+        <span class="mono-label">預估總巡禮時長</span>
+        <span class="kpi-value" id="kpi-total-duration">0 小時 00 分</span>
+        <span class="kpi-note" id="kpi-time-window">含站間移動與停留時間</span>
+      </div>
+      <div class="washi-card">
+        <span class="mono-label">建議交通策略</span>
+        <span class="kpi-value kpi-value-compact" id="kpi-ticket-advice">江之電 のりおりくん</span>
+        <span class="kpi-note" id="kpi-ticket-note">依所選區域動態評估</span>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive Coastal Corridor Schematic -->
+    <section id="corridor-section" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">01｜湘南海岸—橫濱軌道示意動線圖</h2>
+          <p class="section-desc">依真實車站相對方位與地理序位繪製之鐵道動線示意圖。點擊區域節點可篩選下方知識庫；勾選景點後，圖面將即時繪出無折返的串聯路線。</p>
+        </div>
+        <div class="chip-group">
+          <button type="button" class="chip-btn active" id="map-scope-all" onclick="setMapScope('all')">全線（湘南＋橫濱）</button>
+          <button type="button" class="chip-btn" id="map-scope-shonan" onclick="setMapScope('shonan')">聚焦湘南主線</button>
+        </div>
+      </div>
+
+      <div class="map-shell">
+        <div class="map-toolbar">
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot all"></span>區域車站群組（點擊篩選）</span>
+            <span class="legend-item"><span class="legend-dot selected"></span>已加入行程之站點</span>
+            <span class="legend-item"><span class="legend-line"></span>自動地理動線順序</span>
+          </div>
+          <span class="mono-label">比例示意 · 非街道實測地圖</span>
+        </div>
+
+        <div class="corridor-svg-wrap">
+          <svg id="corridor-svg" class="corridor-svg" viewBox="0 0 960 270" role="img" aria-label="湘南至橫濱聖地巡禮軌道示意圖">
+            <!-- Coastline & Sea Wash -->
+            <rect x="0" y="168" width="960" height="102" fill="var(--data-sea)" opacity="0.55"></rect>
+            <path d="M 0 168 Q 160 156 320 172 T 640 164 T 960 170" fill="none" stroke="var(--data-sea-line)" stroke-width="1.5"></path>
+            <text x="20" y="252" font-size="11" fill="var(--secondary)" font-family="var(--font-label)">相模灣 Sagami Bay · 湘南海岸線</text>
+            <text x="740" y="252" font-size="11" fill="var(--secondary)" font-family="var(--font-label)">東京灣 · 橫濱港灣區</text>
+
+            <!-- Rail Base Track -->
+            <path id="rail-base-path" d="M 80 86 L 200 116 L 340 132 L 490 132 L 620 110 L 755 88 L 880 72" fill="none" stroke="var(--outline-variant)" stroke-width="5" stroke-linecap="round"></path>
+            <path id="rail-active-route" d="" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"></path>
+
+            <!-- Area Nodes (rendered dynamically by JS for active states) -->
+            <g id="corridor-nodes"></g>
+          </svg>
+        </div>
+
+        <div class="map-status-bar">
+          <span id="map-status-text">目前顯示：全部 6 大巡禮區域。建議先由「藤澤」出發，沿江之電往東至「七里濱／鎌倉」最順暢。</span>
+          <span class="mono-label" id="map-distance-hint">藤澤 ↔ 鎌倉約 34 分車程 · 藤澤 ↔ 橫濱約 25 分（JR）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Knowledge Base Explorer -->
+    <section id="explorer-section" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">02｜聖地探索與知識庫檢索</h2>
+          <p class="section-desc">依區域、動畫系列階段或關鍵字篩選 20 處《青春豬頭少年》聖地。每張卡片皆可展開查看集數對照、攝影機位、周邊美食與巡禮禮儀。</p>
+        </div>
+        <span class="mono-label" id="explorer-count-badge">顯示 20 / 20 處聖地</span>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="field-group">
+            <label class="field-label" for="search-keyword">關鍵字檢索（站名、角色、集數、美食、拍照重點）</label>
+            <input type="search" id="search-keyword" class="field-input" placeholder="例如：麻衣、圖書館、七里濱、吻仔魚、日落、摯友…" oninput="onSearchInput(this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="series-filter">動畫系列 / 作品階段</label>
+            <select id="series-filter" class="field-select" onchange="setSeriesFilter(this.value)">
+              <option value="all">全部系列（含 2026 完結編）</option>
+              <option value="1期">TV 1期《兔女郎學姊》</option>
+              <option value="懷夢美少女">劇場版《懷夢美少女》</option>
+              <option value="外出妹／紅書包">劇場版《嬌憐外出妹／紅書包女孩》</option>
+              <option value="大學生編">TV《聖誕服女郎／大學生編》</option>
+              <option value="完結編">完結編《摯友》（2026 公開）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">區域快篩</span>
+          <div class="chip-group" id="area-chips">
+            <button type="button" class="chip-btn active" data-area="all" onclick="setAreaFilter('all')">全部區域</button>
+            <button type="button" class="chip-btn" data-area="藤澤" onclick="setAreaFilter('藤澤')">藤澤（生活圈起點）</button>
+            <button type="button" class="chip-btn" data-area="鵠沼" onclick="setAreaFilter('鵠沼')">鵠沼（住宅與西濱）</button>
+            <button type="button" class="chip-btn" data-area="江之島" onclick="setAreaFilter('江之島')">江之島・片瀨</button>
+            <button type="button" class="chip-btn" data-area="七里濱・鎌倉" onclick="setAreaFilter('七里濱・鎌倉')">七里濱・鎌倉</button>
+            <button type="button" class="chip-btn" data-area="橫濱" onclick="setAreaFilter('橫濱')">橫濱（大學生＆完結編）</button>
+          </div>
+        </div>
+
+        <div class="preset-strip">
+          <span class="mono-label">一鍵載入經典路線：</span>
+          <button type="button" class="btn btn-sm" onclick="loadPreset('classic-day')">湘南經典一日巡禮（6 處）</button>
+          <button type="button" class="btn btn-sm" onclick="loadPreset('half-sea')">半日海景精華（4 處）</button>
+          <button type="button" class="btn btn-sm" onclick="loadPreset('uni-final')">大學生編＆完結編橫濱線（5 處）</button>
+        </div>
+      </div>
+
+      <div id="spots-grid" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Section 3: Interactive Itinerary Timeline -->
+    <section id="planner-section" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">03｜互動式巡禮行程表（自動地理排序）</h2>
+          <p class="section-desc">勾選上方景點後，系統會依據「藤澤 → 鵠沼 → 江之島 → 七里濱 → 鎌倉 → 金澤八景 → 橫濱」地理動線自動排序，並計算站間車程與拍照停留時間軸。</p>
+        </div>
+      </div>
+
+      <div class="planner-layout">
+        <!-- Planner Inputs -->
+        <aside class="planner-controls" aria-label="行程參數設定">
+          <div class="field-group">
+            <label class="field-label" for="planner-start-time">出發時間</label>
+            <input type="time" id="planner-start-time" class="field-input" value="09:00" onchange="onStartTimeChange(this.value)">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="planner-transport">偏好交通方式</label>
+            <select id="planner-transport" class="field-select" onchange="onTransportChange(this.value)">
+              <option value="enoden">江之電＋鐵道轉乘（推薦・のりおりくん）</option>
+              <option value="jr">JR／小田急快速移動（跨區最省時）</option>
+              <option value="walk">海岸慢活散步＋電車（步行比例高）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="planner-pace">拍照與停留步調</label>
+            <select id="planner-pace" class="field-select" onchange="onPaceChange(this.value)">
+              <option value="1">標準動線（預設建議停留）</option>
+              <option value="1.25">攝影深度慢遊（停留時間 ×1.25）</option>
+              <option value="0.75">高效踩點打卡（停留時間 ×0.75）</option>
+            </select>
+          </div>
+
+          <div class="planner-actions">
+            <button type="button" class="btn btn-primary" onclick="copyItineraryText()">複製行程與拍照手冊</button>
+            <button type="button" class="btn" onclick="exportItineraryFile()">匯出文字檔 (.txt)</button>
+            <button type="button" class="btn" id="clear-itinerary-btn" onclick="clearItineraryWithConfirm(this)">清空已選行程</button>
+            <div id="planner-feedback" class="inline-feedback" role="status"></div>
+          </div>
+
+          <p class="helper-text">
+            提醒：若行程同時橫跨「湘南區」與「橫濱區」，兩區鐵道轉乘約需 45–55 分鐘，建議評估是否改為兩日分區巡禮。
+          </p>
+        </aside>
+
+        <!-- Timeline Output -->
+        <div class="timeline-panel">
+          <div class="spot-meta-row">
+            <span class="mono-label">TIMELINE OUTPUT · 地理動線自動排序</span>
+            <span class="mono-label" id="timeline-summary-meta">0 個站點</span>
+          </div>
+          <div id="timeline-cross-warning" class="inline-feedback is-warn"></div>
+          <div id="timeline-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: AI Pilgrimage Advisor (RAG + Optional API Key) -->
+    <section id="advisor-section" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">04｜AI 巡禮顧問（知識庫 RAG 檢索 × 客製化建議）</h2>
+          <p class="section-desc">先從 20 處聖地知識庫中檢索與您需求最相關的景點片段，再結合您目前的行程與旅遊條件生成客製化攻略、光影拍照建議與注意事項。</p>
+        </div>
+      </div>
+
+      <div class="advisor-grid">
+        <div class="advisor-form">
+          <div class="field-group">
+            <label class="field-label" for="ai-question">詢問您的巡禮需求或想確認的路線</label>
+            <textarea id="ai-question" class="field-textarea" placeholder="例如：我只有明天下午 4 小時，想從藤澤出發拍七里濱黃昏海景跟江之島，晚餐想吃當地料理，該怎麼走最順？"></textarea>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">快速範例提問</span>
+            <div class="chip-group">
+              <button type="button" class="chip-btn" onclick="fillAiPreset('afternoon-sunset')">下午4小時拍七里濱日落</button>
+              <button type="button" class="chip-btn" onclick="fillAiPreset('mai-sakuta')">麻衣與咲太經典告白線</button>
+              <button type="button" class="chip-btn" onclick="fillAiPreset('yokohama-2026')">2026完結編＋橫濱夜景</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ai-focus">優先考量重點</label>
+            <select id="ai-focus" class="field-select" onchange="onAiFocusChange(this.value)">
+              <option value="photo">攝影構圖與光影時段優先</option>
+              <option value="story">劇情集數回顧與情感動線</option>
+              <option value="food">周邊美食與週邊採買順路</option>
+              <option value="relaxed">輕鬆步行・避免人潮與禮儀提醒</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ai-api-key">選填 API Key（進階選用・僅留存於本次記憶體）</label>
+            <input type="password" id="ai-api-key" class="field-input" autocomplete="off" placeholder="選填（如 Gemini / OpenAI 金鑰）；不填亦可直接使用離線 RAG">
+            <p class="helper-text">
+              註：瀏覽器沙盒環境禁止跨網域連線，因此系統會優先使用內建離線 RAG 引擎即時生成客製化攻略；若填入 API Key，下方將同時為您封裝標準 RAG System Prompt 與 Context JSON 供本機複製呼叫，金鑰不會儲存於狀態中。
+            </p>
+          </div>
+
+          <button type="button" class="btn btn-moss" onclick="runRagAdvisor()">檢索知識庫並生成客製化指南</button>
+        </div>
+
+        <div class="advisor-output" aria-live="polite">
+          <div class="spot-meta-row">
+            <span class="mono-label">RAG RETRIEVAL &amp; ADVISORY REPORT</span>
+            <span class="tag" id="advisor-mode-badge">離線知識庫 RAG 就緒</span>
+          </div>
+
+          <div>
+            <p class="detail-block-title">步驟一｜知識庫檢索命中景點（Top Matches）</p>
+            <div id="rag-hits-container" class="rag-hits"></div>
+          </div>
+
+          <div>
+            <p class="detail-block-title">步驟二｜客製化巡禮指南與實務建議</p>
+            <div id="advisor-report-container" class="advisor-prose"></div>
+          </div>
+
+          <details>
+            <summary class="mono-label rag-details-summary">檢視／複製組裝後之 RAG Prompt 資料包（System Prompt + 檢索文本）</summary>
+            <div class="rag-details-body">
+              <pre id="rag-prompt-preview" class="prompt-pack"></pre>
+              <div>
+                <button type="button" class="btn btn-sm" onclick="copyRagPrompt()">複製完整 RAG Prompt 封包</button>
+                <span id="rag-copy-status" class="mono-label rag-copy-status"></span>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>資料來源與參考脈絡</strong>：彙整自《青ブタ》聖地巡禮地圖 76 處公開スポット分類、湘南チルタイム 2026 最新青ブタ聖地巡禮與完結編《青春豬頭少年不會夢到摯友》情報、鎌倉高校前平交道拍攝禮儀指南，並結合生成式 AI 課程之 RAG（檢索增強生成）與 Prompt 工程架構設計。
+      </div>
+      <div class="mono-label">最後更新：2026.12 · 繁體中文（臺灣）</div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SPOTS = [
+      {
+        id: 'fujisawa-library',
+        order: 1,
+        area: '藤澤',
+        name: `藤澤市綜合市民圖書館`,
+        jpName: `藤沢市総合市民図書館`,
+        series: ['1期'],
+        episodes: `TV 1期 第1話、第2話`,
+        stayMin: 30,
+        station: `湘南台站（或自藤澤站搭小田急線約 7 分）`,
+        summary: `咲太在書架間遇見身穿兔女郎裝、卻不被周遭人看見的櫻島麻衣——整部《青春豬頭少年》故事真正的起點。`,
+        sceneDetail: `第1話開頭咲太為了查閱「思春期症候群」相關資料來到圖書館，遇見試探自己是否仍被世界觀測的麻衣。館外紅磚外觀與入口廣場皆有高度還原。`,
+        photoGuide: `建議於開館後或下午順光時在館外紅磚入口取景。館內閱覽室屬安靜公共空間，請勿在館內持相機拍攝讀者與書架。`,
+        foodAndGoods: `步行圈內有湘南台站周邊平價定食與麵包坊；若返回藤澤站可順遊北口淳久堂書店。`,
+        etiquette: `圖書館為市民學習與閱讀場所，請僅於室外建築外觀拍照，入內務必保持靜音並遵守館方攝影規定。`,
+        keywords: `麻衣 兔女郎 圖書館 起點 思春期症候群 1期 第1話`
+      },
+      {
+        id: 'fujisawa-jr-north',
+        order: 2,
+        area: '藤澤',
+        name: `JR 藤澤站北口・Sunpearl 廣場`,
+        jpName: `藤沢駅 北口・サンパール広場`,
+        series: ['1期', '懷夢美少女', '大學生編', '完結編'],
+        episodes: `TV 1期全篇、劇場版《懷夢美少女》、大學生編`,
+        stayMin: 25,
+        station: `JR／小田急 藤澤站北口天橋`,
+        summary: `連結車站天橋與百貨的廣場，無論是早晚通勤會合、還是劇場版雪夜重要抉擇，都是主角群最常經過的心臟地帶。`,
+        sceneDetail: `天橋通道、BIC CAMERA 外牆與廣場階梯多次出現在 1 期與《懷夢美少女》中，是整個藤澤生活圈的核心轉折點。`,
+        photoGuide: `站在北口二樓天橋往 BIC CAMERA 與廣場方向拍攝，能拍出動畫標準的廣角日常感；傍晚藍調時刻燈光亮起更有《懷夢美少女》氛圍。`,
+        foodAndGoods: `北口廣場連接 Sai-ka-ya 百貨與多間咖啡廳，亦鄰近「Animate 藤澤店」，可採買最新《青ブタ》周邊。`,
+        etiquette: `北口天橋上下班尖峰人潮眾多，拍照請靠欄杆側邊，勿架設三腳架阻礙通勤動線。`,
+        keywords: `藤澤站 北口 天橋 廣場 約會 懷夢美少女 Animate 週邊`
+      },
+      {
+        id: 'fujisawa-junkudo',
+        order: 3,
+        area: '藤澤',
+        name: `淳久堂書店 藤澤店`,
+        jpName: `ジュンク堂書店 藤沢店`,
+        series: ['1期', '完結編'],
+        episodes: `TV 1期 第1話、日常購物回`,
+        stayMin: 25,
+        station: `藤澤站北口步行 2 分（BIC CAMERA 大樓 7–8F）`,
+        summary: `咲太買參考書、與麻衣在書店碰面的場景原型，也是現實中青豬粉絲必訪的《青ブタ》特設陳列與原著輕小說聖地。`,
+        sceneDetail: `第1話中出現的書店外觀與周邊走廊，經常在官方聯動活動期間設置《青春豬頭少年》簽名板或立牌展示。`,
+        photoGuide: `以外觀招牌或官方許可的展示角為主；一般書區與其他顧客請勿隨意入鏡。`,
+        foodAndGoods: `樓下即為商場，周邊巷弄有許多拉麵與日系喫茶店，適合作為巡禮中途補水休息站。`,
+        etiquette: `書店內部通常禁止對書籍內容翻拍，拍攝官方展覽立牌前請先確認現場告示。`,
+        keywords: `淳久堂 書店 輕小說 週邊 藤澤 1期`
+      },
+      {
+        id: 'fujisawa-dennys',
+        order: 4,
+        area: '藤澤',
+        name: `Denny's 藤澤北口店`,
+        jpName: `デニーズ 藤沢北口店`,
+        series: ['1期', '外出妹／紅書包'],
+        episodes: `TV 1期 第4–6話（古賀朋繪篇）、多次日常對話`,
+        stayMin: 50,
+        station: `藤澤站北口步行 4 分`,
+        summary: `古賀朋繪打工的家庭餐廳，同時是咲太、雙葉、國見與麻衣討論「拉普拉斯惡魔」與對策的秘密基地。`,
+        sceneDetail: `多場關鍵對話都在靠窗卡座展開。走進店內點一份飲料吧或鬆餅，就像直接坐進動畫分鏡裡。`,
+        photoGuide: `建議先點餐再於座位上低調取景窗外街景，或於店外人行道拍攝建築看板與二樓窗面。`,
+        foodAndGoods: `可作為早午餐或下午茶據點！推薦試試季節限定聖代或經典漢堡排套餐。`,
+        etiquette: `屬營業中餐廳，請務必消費入座，勿對鄰桌客人拍照，尖峰用餐時段請勿長時間佔位。`,
+        keywords: `Denny's 家庭餐廳 古賀朋繪 打工 雙葉 美食 咖啡 1期`
+      },
+      {
+        id: 'fujisawa-enoden',
+        order: 5,
+        area: '藤澤',
+        name: `江之電 藤澤站月台`,
+        jpName: `江ノ電 藤沢駅`,
+        series: ['1期', '懷夢美少女', '完結編'],
+        episodes: `TV 1期 第1–2話、多數通學過場`,
+        stayMin: 15,
+        station: `江之電 藤澤站（小田急百貨 2 樓直結）`,
+        summary: `搭乘綠色復古車廂展開湘南海岸線巡禮的起點，咲太與花楓、麻衣搭車往返峰原高中時常於此處進出閘門。`,
+        sceneDetail: `高架月台與閘門前的售票機，是許多「往江之島・七里濱出發」鏡頭的標準開場畫面。`,
+        photoGuide: `於閘門入口處購票（推薦買江之電一日券 のりおりくん），待綠色 300 型或標準色列車進站時在黃線內捕捉車頭與月台柱。`,
+        foodAndGoods: `站旁江之電商店販售列車造型鑰匙圈與紀念車票，適合搭配聖地巡禮收藏。`,
+        etiquette: `切勿跨越月台黃線或使用閃光燈對駕駛員拍照。`,
+        keywords: `江之電 藤澤站 一日券 のりおりくん 電車 通學 起點`
+      },
+      {
+        id: 'fujisawa-hospital',
+        order: 6,
+        area: '藤澤',
+        name: `藤澤市民醫院周邊`,
+        jpName: `藤沢市民病院`,
+        series: ['1期', '懷夢美少女'],
+        episodes: `TV 1期 雙葉回、劇場版《懷夢美少女》牧之原翔子核心劇情`,
+        stayMin: 15,
+        station: `藤澤本町站步行約 10 分（或藤澤站搭公車）`,
+        summary: `承載《懷夢美少女》最催淚記憶的地點，翔子與咲太在心臟移植與命運分岔點間的重要舞台。`,
+        sceneDetail: `醫院外觀入口與周邊坡道曾於動畫與劇場版登場，象徵翔子與時間線交錯的現實座標。`,
+        photoGuide: `僅建議於遠處人行道低調致意或拍攝周邊道路遠景，不建議對著出入口正面近拍。`,
+        foodAndGoods: `附近藤澤本町一帶有歷史感老街與傳統和菓子店「白旗」周邊小店。`,
+        etiquette: `【極重要禮儀】此處為真實運作中的大型醫院，嚴禁進入院區拍照、喧嘩或拍攝病患與醫護人員。`,
+        keywords: `藤澤市民醫院 翔子 懷夢美少女 醫院 注意事項`
+      },
+      {
+        id: 'fujisawa-goshogaya',
+        order: 7,
+        area: '藤澤',
+        name: `御所谷公園・御所谷橋`,
+        jpName: `御所ヶ谷公園・御所が谷橋`,
+        series: ['1期', '外出妹／紅書包'],
+        episodes: `TV 1期 第3話後、劇場版《嬌憐外出妹》`,
+        stayMin: 25,
+        station: `藤澤站南口步行約 12 分`,
+        summary: `鄰近咲太與花楓住處的靜謐公園與小橋，花楓練習外出、兩人夜裡談心的日常氣息在這裡表露無遺。`,
+        sceneDetail: `公園溜滑梯、長椅與跨過境川支流的御所谷橋，還原度極高，是感受姊弟日常與《外出妹》成長心境的安靜角落。`,
+        photoGuide: `清晨或平日午後光線柔和，站在公園入口處可帶出長椅與綠樹背景；避開孩童遊玩時拍攝正面人像。`,
+        foodAndGoods: `沿南口返回車站途中經過蔵前畫廊與多間獨立烘焙咖啡店。`,
+        etiquette: `位於純住宅區內，請壓低音量，切勿夜間聚集或拍攝周邊民宅窗戶與門牌。`,
+        keywords: `御所谷公園 御所谷橋 花楓 楓 住宅區 外出妹 1期`
+      },
+      {
+        id: 'fujisawa-civic-hall',
+        order: 8,
+        area: '藤澤',
+        name: `藤澤市民會館・藤澤站南口`,
+        jpName: `藤沢市民会館・藤沢駅南口`,
+        series: ['大學生編', '完結編'],
+        episodes: `大學生編《聖誕服女郎》第12話、藤澤市街景`,
+        stayMin: 20,
+        station: `藤澤站南口步行約 8 分`,
+        summary: `隨著主角群升上大學與邁向完結編，南口街道與市民會館一帶成為舉辦活動與跨作品回憶交會的新地標。`,
+        sceneDetail: `大學生編後段及南口廣場周邊道路多次取景，展現從高中邁向成年人階段的藤澤城市景觀。`,
+        photoGuide: `從南口天橋往奧田公園方向步行，捕捉市民會館幾何線條與南口商街招牌。`,
+        foodAndGoods: `南口 OPA 與周邊巷弄聚集眾多評價極高的日式洋食、燒肉與海鮮居酒屋。`,
+        etiquette: `市民會館若有演出或活動人潮，請留意動線禮讓觀眾。`,
+        keywords: `藤澤市民會館 藤澤站南口 大學生編 聖誕服女郎 第12話 完結編`
+      },
+      {
+        id: 'kugenuma-station',
+        order: 9,
+        area: '鵠沼',
+        name: `小田急 本鵠沼站`,
+        jpName: `本鵠沼駅`,
+        series: ['1期', '外出妹／紅書包'],
+        episodes: `TV 1期 全篇、劇場版《嬌憐外出妹》`,
+        stayMin: 15,
+        station: `小田急江之島線 本鵠沼站`,
+        summary: `咲太與花楓住處最近的車站，也是劇中多次搭車前往藤澤、或深夜趕赴其他車站的必經站體。`,
+        sceneDetail: `單層木質調感的小巧站舍與平交道緊鄰鐵軌，充滿湘南住宅區的慢節奏氛圍。`,
+        photoGuide: `在站外平交道旁安全人行區，能同時拍到站名牌與小田急列車交錯畫面。`,
+        foodAndGoods: `車站旁有傳統社區麵包店與日式刨冰店（夏季人氣名店位於鵠沼海岸一帶）。`,
+        etiquette: `月台狹窄且周邊皆為安靜住宅區，請勿堵住通勤旅客出入或闖入鐵道範圍。`,
+        keywords: `本鵠沼 小田急 住宅區 花楓 咲太 1期 外出妹`
+      },
+      {
+        id: 'kugenuma-beach',
+        order: 10,
+        area: '鵠沼',
+        name: `鵠沼海岸站・片瀨海岸西濱`,
+        jpName: `鵠沼海岸駅・片瀬海岸西浜`,
+        series: ['1期', '懷夢美少女'],
+        episodes: `TV 1期 沙灘散步、劇場版風景鏡頭`,
+        stayMin: 35,
+        station: `小田急 鵠沼海岸站步行約 10 分`,
+        summary: `相比七里濱更開闊平緩的沙灘，能遠眺江之島全景與富士山輪廓（冬季晴天限定），是湘南極佳的放空點。`,
+        sceneDetail: `通往海岸的商店街與寬闊沙灘經常作為過場與夕陽散步場景出現。`,
+        photoGuide: `午後逆光或夕陽前 40 分鐘最適合在西濱拍攝江之島剪影；若冬季清晨天氣清朗，有機會同框富士山。`,
+        foodAndGoods: `鵠沼海岸商店街以手沖咖啡、漢堡排與夏季天然冰刨冰聞名。`,
+        etiquette: `海邊風沙大注意相機防塵；商店街巷道狹窄，留意自行車與居民車輛。`,
+        keywords: `鵠沼海岸 片瀨海岸西濱 沙灘 夕陽 江之島遠景`
+      },
+      {
+        id: 'enoshima-bridge',
+        order: 11,
+        area: '江之島',
+        name: `江之島弁天橋`,
+        jpName: `江の島弁天橋`,
+        series: ['1期', '懷夢美少女'],
+        episodes: `TV 1期 第4–6話（朋繪篇）、多次海景走橋場景`,
+        stayMin: 25,
+        station: `小田急 片瀨江之島站步行 4 分 / 江之電 江之島站步行 8 分`,
+        summary: `連接本州片瀨與江之島的長條行人專用大橋，海風吹拂下與重要之人並肩走過的名場面就在這裡。`,
+        sceneDetail: `咲太與古賀朋繪在不斷重複的「同一天」裡走過這座橋；同時也是前往江島神社參道的玄關口。`,
+        photoGuide: `由橋中段往江之島鳥居方向拍攝，或回望片瀨海岸與龍宮城造型車站；清晨遊客最少、海面反光最清澈。`,
+        foodAndGoods: `過橋即達弁財天仲見世通，必吃現烤章魚仙貝（たこせんべい）、吻仔魚丼與抹茶冰淇淋。`,
+        etiquette: `海風強勁且偶有老鷹盤旋，切勿邊走邊吃手持食物（老鷹會俯衝搶食！）。`,
+        keywords: `江之島弁天橋 弁天橋 古賀朋繪 約會 吻仔魚 章魚仙貝 老鷹`
+      },
+      {
+        id: 'enoshima-aquarium',
+        order: 12,
+        area: '江之島',
+        name: `新江之島水族館`,
+        jpName: `新江ノ島水族館（えのすい）`,
+        series: ['1期'],
+        episodes: `TV 1期 第5–6話（古賀朋繪約會回）`,
+        stayMin: 75,
+        station: `小田急 片瀨江之島站步行 3 分`,
+        summary: `咲太與古賀朋繪「假裝交往」卻最真摯的一場約會舞台，巨大相模灣大水槽與水母展區極具夢幻氛圍。`,
+        sceneDetail: `第5–6話兩人並肩站在幽藍水槽前、於海豚秀看台對話的場景，讓「えのすい」成為青豬粉必收聖地。`,
+        photoGuide: `大水槽前以人物背影剪影構圖最有動畫感；水母區光線昏暗，建議調高 ISO 並關閉閃光燈。`,
+        foodAndGoods: `館內咖啡吧販售海龜造型菠蘿麵包與藍柑橘氣泡飲；館外海岸步道連接片瀨西濱。`,
+        etiquette: `水族館內全面禁止使用閃光燈與三腳架，以免驚嚇海洋生物及影響其他遊客觀賞。`,
+        keywords: `新江之島水族館 水族館 古賀朋繪 約會 水母 1期 第6話`
+      },
+      {
+        id: 'enoshima-shrine',
+        order: 13,
+        area: '江之島',
+        name: `江島神社・弁財天仲見世通`,
+        jpName: `江島神社・弁財天仲見世通り`,
+        series: ['1期', '懷夢美少女'],
+        episodes: `TV 1期 第6話、江之島觀光約會場景`,
+        stayMin: 60,
+        station: `片瀨江之島站步行約 15 分（跨弁天橋後直行）`,
+        summary: `朱紅色鳥居、瑞心門階梯與充滿老街氣息的仲見世通，登頂還可俯瞰湘南海岸與相模灣。`,
+        sceneDetail: `劇中人物於神社階梯參拜與仲見世通逛街吃點心的畫面皆取自此處，與《青ブタ》2026 湘南周遊活動亦常在此設點。`,
+        photoGuide: `站在青銅鳥居下仰拍朱紅瑞心門階梯，若體力允許建議續行至「展望燈塔海蠟燭（Sea Candle）」拍黃昏全景。`,
+        foodAndGoods: `推薦「とびっちょ」生吻仔魚丼、「あさひ本店」現壓章魚仙貝、以及巷內海景茶屋。`,
+        etiquette: `參道階梯較陡建議穿好走運動鞋（亦可使用付費手扶梯 Escar）；參拜時勿對神殿正殿內部隨意拍攝。`,
+        keywords: `江島神社 鳥居 仲見世通 吻仔魚 美食 周遊活動`
+      },
+      {
+        id: 'shichirigahama-beach',
+        order: 14,
+        area: '七里濱・鎌倉',
+        name: `七里濱海岸＆江之電七里濱站`,
+        jpName: `七里ヶ浜海岸・七里ヶ浜駅`,
+        series: ['1期', '懷夢美少女', '完結編'],
+        episodes: `TV 1期 ED／第1話、劇場版《懷夢美少女》、完結編《摯友》`,
+        stayMin: 45,
+        station: `江之電 七里濱站步行 3 分即達海岸`,
+        summary: `無數《青春豬頭少年》主視覺與海邊長談的靈魂場景！夕陽灑落沙灘與遠方江之島輪廓，令人瞬間想起「不可思議的記憶」。`,
+        sceneDetail: `從咲太初遇少女翔子的海灘、到 1 期片尾曲視覺與 2026 完結編《青春豬頭少年不會夢到摯友》預告海景，七里濱都是全系列最核心的情感錨點。`,
+        photoGuide: `黃金拍攝時段為日落前 45 分鐘（Magic Hour）！面向西方可將海浪、沙灘與江之島剪影一起收進畫面；站前國道 134 號線地下道旁階梯亦是經典機位。`,
+        foodAndGoods: `海岸旁有著名鬆餅名店「Bills 七里濱」、以及「Pacific DRIVE-IN」夏威夷風海景餐車咖啡廳，極適合休息看海。`,
+        etiquette: `國道 134 號車速極快，橫越馬路請務必走斑馬線或人行天橋，切勿在車道中央停留拍照。`,
+        keywords: `七里濱 海岸 沙灘 翔子 麻衣 ED 夕陽 黃昏 日落 摯友 完結編 Bills`
+      },
+      {
+        id: 'shichirigahama-school',
+        order: 15,
+        area: '七里濱・鎌倉',
+        name: `七里濱高校（峰原高中原型・僅限外觀）`,
+        jpName: `神奈川県立七里ガ浜高等学校`,
+        series: ['1期', '外出妹／紅書包', '完結編'],
+        episodes: `TV 1期 全篇、劇場版《紅書包女孩》`,
+        stayMin: 15,
+        station: `江之電 七里濱站步行約 5 分`,
+        summary: `咲太、麻衣、雙葉與朋繪就讀的「峰原高中」真實原型，緊鄰相模灣海岸線，享有全日本最美海景高中之一的美譽。`,
+        sceneDetail: `校舍正門坡道、網球場旁沿海步道與校舍外牆配色，幾乎一比一還原動畫中的峰原高校。`,
+        photoGuide: `僅可站在校門外對側海岸人行道遠眺建築外觀與招牌（建議避開上下學 07:45–08:40、15:30–16:30 時段）。`,
+        foodAndGoods: `步行 3 分即回到七里濱站前商店街與海景咖啡區。`,
+        etiquette: `【最高等級禁令】現役公立高中！嚴禁任何理由踏入校地、趴在圍牆邊窺探或將鏡頭對準在校學生拍攝。`,
+        keywords: `七里濱高校 峰原高中 學校 麻衣 雙葉 1期 紅書包 注意事項`
+      },
+      {
+        id: 'kamakura-kokomae',
+        order: 16,
+        area: '七里濱・鎌倉',
+        name: `鎌倉高校前站＆海景平交道`,
+        jpName: `鎌倉高校前駅・踏切`,
+        series: ['1期', '懷夢美少女'],
+        episodes: `TV 1期 片頭及通勤海岸場景`,
+        stayMin: 25,
+        station: `江之電 鎌倉高校前站出站即達`,
+        summary: `出站即可直視無遮蔽太平洋海平面的無人小站，綠色電車與閃爍平交道警鈴交織出最純粹的湘南青春印記。`,
+        sceneDetail: `動畫多段通學列車行駛畫面取景於此站月台與東側平交道，與七里濱僅一站之隔，極推薦步行沿海人行道順道串聯。`,
+        photoGuide: `與其擠在最擁擠的平交道轉角，推薦在「鎌倉高校前站月台西端」或往七里濱方向的人行木棧道，能同時拍出電車、大海與更純淨的構圖。`,
+        foodAndGoods: `車站往七里濱方向步行沿線有多家小型海景咖啡攤與咖哩專賣店。`,
+        etiquette: `【平交道安全禮儀】切勿站上車道、跨越柵欄或攀附私家住宅圍牆；現場常有保全人員指揮，請勿長時間佔據狹窄轉角，拍完立即禮讓。`,
+        keywords: `鎌倉高校前 平交道 江之電 海景 電車 禮儀 注意事項`
+      },
+      {
+        id: 'kamakura-area',
+        order: 17,
+        area: '七里濱・鎌倉',
+        name: `鎌倉站＆由比濱海岸周邊`,
+        jpName: `鎌倉駅・由比ヶ浜`,
+        series: ['1期', '外出妹／紅書包'],
+        episodes: `TV 1期 休假日出遊、古都街景過場`,
+        stayMin: 45,
+        station: `江之電／JR 鎌倉站`,
+        summary: `江之電東端終點站，適合將湘南聖地巡禮收尾於此，串聯小町通美食或轉乘 JR 橫須賀線直達橫濱。`,
+        sceneDetail: `由比濱海岸步道與鎌倉站西口鐘樓常出現在角色假日外出與轉換場景中。`,
+        photoGuide: `鎌倉站西口時計台廣場具濃厚復古感；若時間充裕可步行 15 分至由比濱看海。`,
+        foodAndGoods: `小町通商店街有抹茶可麗餅、鎌倉紅谷「クルミッ子」核桃焦糖餅、現烤仙貝與吻仔魚玉子燒。`,
+        etiquette: `小町通禁止邊走邊吃，購買小吃請於店家指定飲食區吃完再移動。`,
+        keywords: `鎌倉站 由比濱 小町通 美食 抹茶 轉乘`
+      },
+      {
+        id: 'yokohama-uni',
+        order: 18,
+        area: '橫濱',
+        name: `橫濱市立大學（金澤八景校區周邊）`,
+        jpName: `横浜市立大学 金沢八景キャンパス`,
+        series: ['大學生編'],
+        episodes: `TV《聖誕服女郎／大學生編》第1話起主要校園場景`,
+        stayMin: 25,
+        station: `京急／橫濱海岸線 金澤八景站步行約 5 分`,
+        summary: `大學生編正式揭幕的舞台！咲太升上大學後的新校園、銀杏並木道與圖書館廣場原型皆位於此處。`,
+        sceneDetail: `隨著《青春豬頭少年不會夢到聖誕服女郎》開播，故事舞台從藤澤延伸至橫濱金澤八景，咲太在此遇見新角色並面對大學生活的新思春期症候群。`,
+        photoGuide: `正門銀杏大道於秋末（11–12 月）轉為金黃時極美，適合在正門公共人行道拍攝校園林蔭道氛圍。`,
+        foodAndGoods: `金澤八景站周邊有學生族群最愛的平價定食屋、拉麵店與海景公園「八景島」跨海線起點。`,
+        etiquette: `此為真實運作的大學校園，請勿進入教學大樓、教室或拍攝師生面孔；觀光客參訪應維持校園安寧。`,
+        keywords: `橫濱市立大學 金澤八景 大學生編 聖誕服女郎 銀杏 校園`
+      },
+      {
+        id: 'yokohama-redbrick',
+        order: 19,
+        area: '橫濱',
+        name: `橫濱紅磚倉庫`,
+        jpName: `横浜赤レンガ倉庫`,
+        series: ['大學生編', '完結編'],
+        episodes: `大學生編 約會回、冬季點燈場景`,
+        stayMin: 45,
+        station: `港未來線 馬車道站／日本大通站步行約 6 分`,
+        summary: `紅磚建築與港灣廣場構成的浪漫港區地標，冬季聖誕市集期間與《聖誕服女郎》主題氛圍完美契合。`,
+        sceneDetail: `大學生編中麻衣與咲太於橫濱港區約會散步的指標性場景，紅色磚牆在藍天與夜燈下皆極具辨識度。`,
+        photoGuide: `從 1 號館與 2 號館中間廣場低角度拍攝對稱磚牆，或走到臨海公園拍出港灣郵輪與紅磚同框。`,
+        foodAndGoods: `紅磚倉庫館內匯集橫濱伴手禮、歐風咖啡廳與世界第一早餐 Bills 橫濱店，夜晚氣氛極佳。`,
+        etiquette: `假日及冬季點燈期間廣場人潮密集，建議避開週末晚間正尖峰時段拍空景。`,
+        keywords: `橫濱紅磚倉庫 紅磚倉庫 港未來 大學生編 聖誕服女郎 約會 美食`
+      },
+      {
+        id: 'yokohama-minatomirai',
+        order: 20,
+        area: '橫濱',
+        name: `橫濱港未來・萬國橋`,
+        jpName: `みなとみらい・万国橋`,
+        series: ['大學生編', '完結編'],
+        episodes: `大學生編 全篇過場、2026 完結編《摯友》核心舞台`,
+        stayMin: 40,
+        station: `港未來線 馬車道站步行 4 分 / JR 櫻木町站步行 8 分`,
+        summary: `倒映著摩天輪與港灣大樓燈火的經典水岸橋樑，是橫濱夜景與 2026 完結編《青春豬頭少年不會夢到摯友》必訪壓軸地標。`,
+        sceneDetail: `萬國橋在《大學生編》及 2026 年 10 月公開的完結編劇場版《摯友》中均佔有重要視覺份量，象徵角色走向更遼闊的未來。`,
+        photoGuide: `站在萬國橋人行道北側欄杆，可一次將太空世界摩天輪（Cosmo Clock 21）、地標大廈與海面倒影收入鏡頭；日落後 20 分鐘藍調夜景最佳。`,
+        foodAndGoods: `步行可達橫濱 World Porters 購物中心與櫻木町夜景餐廳區，適合作為橫濱一日巡禮的晚餐收尾。`,
+        etiquette: `萬國橋人行道不寬且腳踏車通行頻繁，使用腳架請緊貼欄杆內側並預留通行空間。`,
+        keywords: `橫濱 港未來 萬國橋 夜景 摩天輪 大學生編 完結編 摯友 2026`
+      }
+    ];
+
+    const CORRIDOR_NODES = [
+      { id: '藤澤', label: '藤澤', sub: '起點・生活圈', x: 85, y: 86 },
+      { id: '鵠沼', label: '鵠沼', sub: '住宅・西濱', x: 215, y: 116 },
+      { id: '江之島', label: '江之島・片瀨', sub: '水族館・弁天橋', x: 360, y: 132 },
+      { id: '七里濱・鎌倉', label: '七里濱・鎌倉', sub: '海岸・高校・平交道', x: 525, y: 132 },
+      { id: '橫濱', label: '橫濱・金澤八景', sub: '大學篇・完結編', x: 825, y: 78 }
+    ];
+
+    // Transit matrix (minutes) between area hubs per transport mode
+    const AREA_INDEX = { '藤澤': 0, '鵠沼': 1, '江之島': 2, '七里濱・鎌倉': 3, '橫濱': 4 };
+
+    function estimateLegTransit(spotA, spotB, mode) {
+      if (spotA.area === spotB.area) {
+        const orderGap = Math.abs(spotA.order - spotB.order);
+        if (mode === 'walk') return Math.min(25, 8 + orderGap * 4);
+        if (mode === 'jr') return Math.min(18, 6 + orderGap * 3);
+        return Math.min(20, 7 + orderGap * 3);
+      }
+      const key = [spotA.area, spotB.area].sort().join('__');
+      const baseTable = {
+        '藤澤__鵠沼': { enoden: 10, jr: 8, walk: 22 },
+        '藤澤__江之島': { enoden: 14, jr: 10, walk: 35 },
+        '七里濱・鎌倉__藤澤': { enoden: 24, jr: 20, walk: 48 },
+        '江之島__鵠沼': { enoden: 10, jr: 8, walk: 18 },
+        '七里濱・鎌倉__鵠沼': { enoden: 18, jr: 16, walk: 36 },
+        '七里濱・鎌倉__江之島': { enoden: 12, jr: 12, walk: 26 },
+        '橫濱__藤澤': { enoden: 38, jr: 26, walk: 45 },
+        '橫濱__鵠沼': { enoden: 44, jr: 34, walk: 52 },
+        '橫濱__江之島': { enoden: 46, jr: 38, walk: 55 },
+        '七里濱・鎌倉__橫濱': { enoden: 36, jr: 28, walk: 48 }
+      };
+      const row = baseTable[key] || { enoden: 20, jr: 18, walk: 35 };
+      return row[mode] || row.enoden;
+    }
+
+    function describeTransitLeg(spotA, spotB, mode) {
+      const mins = estimateLegTransit(spotA, spotB, mode);
+      if (spotA.area === spotB.area) {
+        return mode === 'walk'
+          ? `同區步行移動 · 約 ${mins} 分鐘`
+          : `同區步行 / 短程轉乘 · 約 ${mins} 分鐘`;
+      }
+      if (spotA.area === '橫濱' || spotB.area === '橫濱') {
+        return `跨區 JR / 京急・港未來線轉乘 · 約 ${mins} 分鐘`;
+      }
+      if (mode === 'enoden') return `搭乘江之電 / 小田急沿線移動 · 約 ${mins} 分鐘`;
+      if (mode === 'jr') return `搭乘小田急 / JR 快速移動 · 約 ${mins} 分鐘`;
+      return `海岸步道散步＋短程電車 · 約 ${mins} 分鐘`;
+    }
+
+    // Application State (persisted via notebookAppApi)
+    let appState = {
+      selectedIds: ['fujisawa-library', 'fujisawa-dennys', 'enoshima-bridge', 'enoshima-aquarium', 'shichirigahama-beach', 'kamakura-kokomae'],
+      areaFilter: 'all',
+      seriesFilter: 'all',
+      searchKeyword: '',
+      expandedIds: [],
+      mapScope: 'all',
+      startTime: '09:00',
+      transportMode: 'enoden',
+      paceFactor: '1',
+      customDurations: {},
+      aiQuestion: `我想從藤澤出發，重點拍七里濱黃昏海景與江之島名場景，順便吃推薦的當地美食，該如何安排最順暢？`,
+      aiFocus: 'photo',
+      lastReport: null
+    };
+
+    function getSpotById(id) {
+      return SPOTS.find(s => s.id === id) || null;
+    }
+
+    function getFilteredSpots() {
+      const kw = (appState.searchKeyword || '').trim().toLowerCase();
+      return SPOTS.filter(s => {
+        if (appState.areaFilter !== 'all' && s.area !== appState.areaFilter) return false;
+        if (appState.seriesFilter !== 'all' && !s.series.includes(appState.seriesFilter)) return false;
+        if (kw) {
+          const haystack = `${s.name} ${s.jpName} ${s.area} ${s.episodes} ${s.summary} ${s.sceneDetail} ${s.photoGuide} ${s.foodAndGoods} ${s.etiquette} ${s.keywords}`.toLowerCase();
+          if (!haystack.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getSortedSelectedSpots() {
+      return appState.selectedIds
+        .map(id => getSpotById(id))
+        .filter(Boolean)
+        .sort((a, b) => a.order - b.order);
+    }
+
+    function getStopStayMinutes(spot) {
+      const custom = appState.customDurations[spot.id];
+      if (typeof custom === 'number' && custom >= 10) return custom;
+      const factor = parseFloat(appState.paceFactor) || 1;
+      return Math.max(10, Math.round((spot.stayMin * factor) / 5) * 5);
+    }
+
+    function parseTimeToMinutes(hhmm) {
+      const parts = String(hhmm || '09:00').split(':');
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (isNaN(h) || isNaN(m)) return 540;
+      return h * 60 + m;
+    }
+
+    function formatMinutesToHHMM(totalMin) {
+      const wrapped = ((totalMin % 1440) + 1440) % 1440;
+      const h = Math.floor(wrapped / 60);
+      const m = wrapped % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function formatDurationLabel(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `${m} 分`;
+      return `${h} 小時 ${String(m).padStart(2, '0')} 分`;
+    }
+
+    function computeTimeline() {
+      const sorted = getSortedSelectedSpots();
+      let cursor = parseTimeToMinutes(appState.startTime);
+      const entries = [];
+      let totalTransit = 0;
+      let totalStay = 0;
+
+      for (let i = 0; i < sorted.length; i++) {
+        const spot = sorted[i];
+        let transitFromPrev = 0;
+        let transitLabel = '';
+        if (i > 0) {
+          transitFromPrev = estimateLegTransit(sorted[i - 1], spot, appState.transportMode);
+          transitLabel = describeTransitLeg(sorted[i - 1], spot, appState.transportMode);
+          cursor += transitFromPrev;
+          totalTransit += transitFromPrev;
+        }
+        const stay = getStopStayMinutes(spot);
+        const arrive = formatMinutesToHHMM(cursor);
+        cursor += stay;
+        totalStay += stay;
+        const depart = formatMinutesToHHMM(cursor);
+
+        entries.push({
+          spot,
+          index: i + 1,
+          transitFromPrev,
+          transitLabel,
+          stay,
+          arrive,
+          depart
+        });
+      }
+
+      return {
+        entries,
+        totalTransit,
+        totalStay,
+        totalDuration: totalTransit + totalStay,
+        endTime: entries.length ? entries[entries.length - 1].depart : appState.startTime
+      };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedIds: appState.selectedIds,
+            areaFilter: appState.areaFilter,
+            seriesFilter: appState.seriesFilter,
+            searchKeyword: appState.searchKeyword,
+            expandedIds: appState.expandedIds,
+            mapScope: appState.mapScope,
+            startTime: appState.startTime,
+            transportMode: appState.transportMode,
+            paceFactor: appState.paceFactor,
+            customDurations: appState.customDurations,
+            aiQuestion: appState.aiQuestion,
+            aiFocus: appState.aiFocus,
+            lastReport: appState.lastReport
+          });
+        } catch (err) {
+          // Graceful no-op outside host
+        }
+      }
+    }
+
+    function renderKpis(timeline) {
+      const selected = getSortedSelectedSpots();
+      const countEl = document.getElementById('kpi-selected-count');
+      const areasEl = document.getElementById('kpi-selected-areas');
+      const durEl = document.getElementById('kpi-total-duration');
+      const winEl = document.getElementById('kpi-time-window');
+      const ticketEl = document.getElementById('kpi-ticket-advice');
+      const ticketNoteEl = document.getElementById('kpi-ticket-note');
+
+      if (countEl) countEl.textContent = `${selected.length} 處`;
+
+      const uniqueAreas = [...new Set(selected.map(s => s.area))];
+      if (areasEl) {
+        areasEl.textContent = uniqueAreas.length ? uniqueAreas.join('・') : `尚未勾選景點`;
+      }
+
+      if (durEl) durEl.textContent = formatDurationLabel(timeline.totalDuration);
+      if (winEl) {
+        winEl.textContent = selected.length
+          ? `${appState.startTime} 出發 → 約 ${timeline.endTime} 結束`
+          : `含站間移動與停留時間`;
+      }
+
+      const hasYokohama = uniqueAreas.includes('橫濱');
+      const hasEnodenSpots = uniqueAreas.some(a => a === '藤澤' || a === '江之島' || a === '七里濱・鎌倉');
+      if (ticketEl && ticketNoteEl) {
+        if (!selected.length) {
+          ticketEl.textContent = `江之電 のりおりくん`;
+          ticketNoteEl.textContent = `依所選區域動態評估`;
+        } else if (hasYokohama && hasEnodenSpots) {
+          ticketEl.textContent = `IC 卡＋江之電一日券`;
+          ticketNoteEl.textContent = `涵蓋湘南電車與橫濱港未來線`;
+        } else if (hasYokohama) {
+          ticketEl.textContent = `港未來一日券 / Suica`;
+          ticketNoteEl.textContent = `橫濱・金澤八景區間最便利`;
+        } else {
+          ticketEl.textContent = `江之電 のりおりくん`;
+          ticketNoteEl.textContent = `藤澤—江之島—七里濱—鎌倉無限上下車`;
+        }
+      }
+    }
+
+    function renderCorridorMap() {
+      const nodesGroup = document.getElementById('corridor-nodes');
+      const activePath = document.getElementById('rail-active-route');
+      const basePath = document.getElementById('rail-base-path');
+      const statusText = document.getElementById('map-status-text');
+      const svgEl = document.getElementById('corridor-svg');
+      if (!nodesGroup || !activePath || !svgEl) return;
+
+      const isShonanOnly = appState.mapScope === 'shonan';
+      const visibleNodes = isShonanOnly
+        ? CORRIDOR_NODES.filter(n => n.id !== '橫濱')
+        : CORRIDOR_NODES;
+
+      if (basePath) {
+        basePath.setAttribute(
+          'd',
+          isShonanOnly
+            ? 'M 110 86 L 270 116 L 450 132 L 660 132'
+            : 'M 85 86 L 215 116 L 360 132 L 525 132 L 825 78'
+        );
+      }
+
+      const selected = getSortedSelectedSpots();
+      const selectedAreas = [...new Set(selected.map(s => s.area))];
+
+      const positionedNodes = visibleNodes.map((n, idx) => {
+        const mappedX = isShonanOnly ? [110, 270, 450, 660][idx] : n.x;
+        return { ...n, cx: mappedX, cy: n.y };
+      });
+
+      const activeCoords = positionedNodes
+        .filter(n => selectedAreas.includes(n.id))
+        .map(n => `${n.cx} ${n.cy}`);
+
+      if (activeCoords.length >= 2) {
+        activePath.setAttribute('d', `M ${activeCoords.join(' L ')}`);
+      } else {
+        activePath.setAttribute('d', '');
+      }
+
+      nodesGroup.innerHTML = positionedNodes.map(node => {
+        const areaSpotCount = SPOTS.filter(s => s.area === node.id).length;
+        const selectedCountInArea = selected.filter(s => s.area === node.id).length;
+        const isSelected = selectedCountInArea > 0;
+        const isActiveFilter = appState.areaFilter === node.id;
+        const cls = `map-node-group${isSelected ? ' is-selected' : ''}${isActiveFilter ? ' is-active-area' : ''}`;
+        const r = isSelected ? 15 : 12;
+
+        return `
+          <g class="${cls}" tabindex="0" role="button" aria-label="篩選${node.label}區域（已選 ${selectedCountInArea} 處）"
+             onclick="setAreaFilter('${node.id}'); scrollToExplorer();"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setAreaFilter('${node.id}');scrollToExplorer();}">
+            <circle class="map-node-circle" cx="${node.cx}" cy="${node.cy}" r="${r}"></circle>
+            <text x="${node.cx}" y="${node.cy + 4}" text-anchor="middle" font-size="11" font-weight="600"
+                  font-family="var(--font-label)" fill="${isSelected ? 'var(--on-primary)' : 'var(--on-surface)'}">${selectedCountInArea || areaSpotCount}</text>
+            <text x="${node.cx}" y="${node.cy - 24}" text-anchor="middle" font-size="13" font-weight="600"
+                  font-family="var(--font-headline)" fill="var(--on-surface)">${node.label}</text>
+            <text x="${node.cx}" y="${node.cy + 34}" text-anchor="middle" font-size="10.5"
+                  font-family="var(--font-body)" fill="var(--on-surface-variant)">${node.sub}</text>
+          </g>
+        `;
+      }).join('');
+
+      if (statusText) {
+        if (appState.areaFilter === 'all') {
+          statusText.textContent = `目前顯示：全部區域。圖中紅棕色圓點為已納入行程之區域，數字代表該區已選（或總收錄）景點數。`;
+        } else {
+          statusText.textContent = `已鎖定區域篩選：「${appState.areaFilter}」（點擊下方「全部區域」可重置篩選）。`;
+        }
+      }
+    }
+
+    function renderExplorer() {
+      const grid = document.getElementById('spots-grid');
+      const countBadge = document.getElementById('explorer-count-badge');
+      if (!grid) return;
+
+      // Sync filter UI
+      const chips = document.querySelectorAll('#area-chips .chip-btn');
+      chips.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.area === appState.areaFilter);
+      });
+      const seriesSel = document.getElementById('series-filter');
+      if (seriesSel) seriesSel.value = appState.seriesFilter;
+      const searchEl = document.getElementById('search-keyword');
+      if (searchEl && searchEl.value !== appState.searchKeyword) searchEl.value = appState.searchKeyword;
+
+      const filtered = getFilteredSpots();
+      if (countBadge) countBadge.textContent = `顯示 ${filtered.length} / ${SPOTS.length} 處聖地`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="empty-state full-span-empty">
+            <h3>找不到符合條件的聖地</h3>
+            <p>目前篩選條件（區域：${appState.areaFilter}、系列：${appState.seriesFilter}）沒有匹配結果。請試著清除關鍵字或恢復顯示全部區域。</p>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="resetExplorerFilters()">重置所有篩選條件</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(spot => {
+        const isSelected = appState.selectedIds.includes(spot.id);
+        const isExpanded = appState.expandedIds.includes(spot.id);
+        const seriesTags = spot.series.map(sr => `<span class="tag series-tag">${sr}</span>`).join('');
+
+        return `
+          <article class="spot-card${isSelected ? ' is-selected' : ''}" id="card-${spot.id}">
+            <div>
+              <div class="spot-meta-row">
+                <div class="tag-row">
+                  <span class="tag${isSelected ? ' cinnabar-tag' : ''}">${spot.area}</span>
+                  ${seriesTags}
+                </div>
+                <span class="mono-label">建議 ${spot.stayMin} 分</span>
+              </div>
+              <h3 class="spot-title">${spot.name}</h3>
+              <div class="spot-jp">${spot.jpName} · ${spot.station}</div>
+              <p class="spot-summary">${spot.summary}</p>
+            </div>
+
+            <div>
+              <div class="spot-actions">
+                <button type="button" class="btn btn-sm ${isSelected ? 'btn-primary' : ''}" onclick="toggleSpotSelection('${spot.id}')">
+                  ${isSelected ? '✓ 已在行程（點擊移除）' : '＋ 加入巡禮行程'}
+                </button>
+                <button type="button" class="btn btn-sm" aria-expanded="${isExpanded}" onclick="toggleSpotDetail('${spot.id}')">
+                  ${isExpanded ? '收合攻略詳情 ▲' : '展開攻略詳情 ▼'}
+                </button>
+              </div>
+              ${isExpanded ? `
+                <div class="spot-detail-drawer">
+                  <div>
+                    <p class="detail-block-title">動漫對應集數與場景</p>
+                    <p class="detail-block-text"><strong>${spot.episodes}</strong> — ${spot.sceneDetail}</p>
+                  </div>
+                  <div>
+                    <p class="detail-block-title">拍照取景指南</p>
+                    <p class="detail-block-text">${spot.photoGuide}</p>
+                  </div>
+                  <div>
+                    <p class="detail-block-title">周邊美食與週邊情報</p>
+                    <p class="detail-block-text">${spot.foodAndGoods}</p>
+                  </div>
+                  <div>
+                    <p class="detail-block-title">巡禮禮儀與注意事項</p>
+                    <p class="detail-block-text">${spot.etiquette}</p>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderTimeline(timeline) {
+      const container = document.getElementById('timeline-container');
+      const metaEl = document.getElementById('timeline-summary-meta');
+      const warnEl = document.getElementById('timeline-cross-warning');
+      if (!container) return;
+
+      const startEl = document.getElementById('planner-start-time');
+      if (startEl && startEl.value !== appState.startTime) startEl.value = appState.startTime;
+      const transEl = document.getElementById('planner-transport');
+      if (transEl) transEl.value = appState.transportMode;
+      const paceEl = document.getElementById('planner-pace');
+      if (paceEl) paceEl.value = String(appState.paceFactor);
+
+      if (metaEl) {
+        metaEl.textContent = timeline.entries.length
+          ? `${timeline.entries.length} 個站點 · 停留 ${formatDurationLabel(timeline.totalStay)} ＋ 移動 ${formatDurationLabel(timeline.totalTransit)}`
+          : `0 個站點`;
+      }
+
+      if (warnEl) {
+        const areas = [...new Set(timeline.entries.map(e => e.spot.area))];
+        const crossesRegions = areas.includes('橫濱') && areas.some(a => a !== '橫濱');
+        if (crossesRegions) {
+          warnEl.textContent = `跨區提醒：您同時勾選了「湘南區」與「橫濱區」景點，兩區搭乘 JR / 京急轉乘約需 45–55 分鐘；建議預留全日時間，或拆分為兩天巡禮較從容。`;
+          warnEl.classList.add('is-visible');
+        } else {
+          warnEl.classList.remove('is-visible');
+          warnEl.textContent = '';
+        }
+      }
+
+      if (!timeline.entries.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>尚未安排任何巡禮景點</h3>
+            <p>請從上方「聖地知識庫」勾選想造訪的場景，系統將自動依照湘南至橫濱的地理動線幫您排序並計算到達時間。</p>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="loadPreset('classic-day')">載入「湘南經典一日巡禮」開始規劃</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="timeline-list">` + timeline.entries.map((item, idx) => {
+        const connector = idx > 0 ? `
+          <div class="transit-connector">
+            <span>↓ ${item.transitLabel}</span>
+          </div>
+        ` : '';
+
+        return `
+          ${connector}
+          <div class="timeline-row">
+            <div class="time-col">
+              <span class="time-range">${item.arrive} – ${item.depart}</span>
+              <span class="time-dur">停留 ${item.stay} 分鐘</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-head">
+                <div>
+                  <span class="tag">${String(item.index).padStart(2, '0')} · ${item.spot.area}</span>
+                  <span class="timeline-name inline-gap-start">${item.spot.name}</span>
+                </div>
+                <div class="dur-adjust">
+                  <button type="button" class="btn btn-sm" aria-label="減少停留 10 分鐘" onclick="adjustStopDuration('${item.spot.id}', -10)">-10分</button>
+                  <button type="button" class="btn btn-sm" aria-label="增加停留 10 分鐘" onclick="adjustStopDuration('${item.spot.id}', 10)">+10分</button>
+                  <button type="button" class="btn btn-sm" onclick="toggleSpotSelection('${item.spot.id}')">移除</button>
+                </div>
+              </div>
+              <p class="helper-text"><strong>交通：</strong>${item.spot.station} ｜ <strong>拍攝重點：</strong>${item.spot.photoGuide}</p>
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    // RAG Knowledge Base Retriever
+    function retrieveKnowledgeSpots(query, focus, limit = 5) {
+      const q = (query || '').toLowerCase();
+      const tokens = q.split(/[\s、，。！？,?!]+/).filter(t => t.length >= 1);
+      const selectedSet = new Set(appState.selectedIds);
+
+      const focusBoostTerms = {
+        photo: ['黃昏', '夕陽', '日落', '夜景', '藍調', '構圖', '海景', '平交道', '月台', '剪影'],
+        story: ['麻衣', '翔子', '花楓', '朋繪', '1期', '懷夢美少女', '大學生編', '完結編', '摯友', '約會'],
+        food: ['美食', '吻仔魚', '鬆餅', '咖啡', 'Denny', '商店街', '伴手禮', '章魚仙貝', '週邊'],
+        relaxed: ['安靜', '散步', '步道', '公園', '禮儀', '避開']
+      };
+      const boosts = focusBoostTerms[focus] || [];
+
+      const scored = SPOTS.map(spot => {
+        const corpus = `${spot.name} ${spot.area} ${spot.series.join(' ')} ${spot.episodes} ${spot.summary} ${spot.sceneDetail} ${spot.photoGuide} ${spot.foodAndGoods} ${spot.etiquette} ${spot.keywords}`.toLowerCase();
+        let score = 0;
+
+        // Direct substring & token matches
+        tokens.forEach(tok => {
+          if (tok.length >= 2 && corpus.includes(tok)) score += 6;
+        });
+
+        // Key entity detection for CJK sentences without spaces
+        const cjkTerms = ['藤澤', '圖書館', '麻衣', '兔女郎', '七里濱', '江之島', '水族館', '鎌倉', '平交道', '高校', '橫濱', '紅磚', '萬國橋', '港未來', '金澤八景', '鵠沼', '花楓', '翔子', '朋繪', '雙葉', '黃昏', '夕陽', '日落', '夜景', '美食', '吻仔魚', '咖啡', '大學生', '聖誕', '完結編', '摯友', '醫院', '公園'];
+        cjkTerms.forEach(term => {
+          if (q.includes(term.toLowerCase()) && corpus.includes(term.toLowerCase())) {
+            score += 9;
+          }
+        });
+
+        // Focus alignment
+        boosts.forEach(b => {
+          if (corpus.includes(b.toLowerCase())) score += 2;
+        });
+
+        // Slight boost if already in user's itinerary
+        if (selectedSet.has(spot.id)) score += 3;
+
+        return { spot, score };
+      });
+
+      scored.sort((a, b) => b.score - a.score || a.spot.order - b.spot.order);
+      const top = scored.slice(0, limit);
+      // If everything scored 0 (very generic query), return core classic highlights
+      if (top[0] && top[0].score <= 3) {
+        return ['fujisawa-library', 'enoshima-bridge', 'shichirigahama-beach', 'kamakura-kokomae', 'yokohama-minatomirai']
+          .map(id => ({ spot: getSpotById(id), score: 5 }))
+          .filter(x => x.spot);
+      }
+      return top;
+    }
+
+    function buildRagPromptPackage(query, hits, timeline) {
+      const contextBlocks = hits.map((h, i) => (
+        `[聖地資料 #${i + 1}] ${h.spot.name}（區域：${h.spot.area}｜建議停留：${h.spot.stayMin}分）\n` +
+        `- 集數與場景：${h.spot.episodes}／${h.spot.sceneDetail}\n` +
+        `- 攝影指引：${h.spot.photoGuide}\n` +
+        `- 美食與週邊：${h.spot.foodAndGoods}\n` +
+        `- 注意事項：${h.spot.etiquette}`
+      )).join('\n\n');
+
+      const currentPlanText = timeline.entries.length
+        ? timeline.entries.map(e => `${e.arrive}-${e.depart} ${e.spot.name} (${e.spot.area})`).join(' → ')
+        : '尚未加入特定景點';
+
+      return `=== SYSTEM PROMPT ===
+你是《青春豬頭少年》聖地巡禮專業顧問（繁體中文・臺灣用語）。
+請嚴格依據下方「檢索知識庫片段」提供動線規劃、攝影時機、美食順路建議與當地禮儀提醒，禁止編造未收錄於知識庫的細節。
+
+=== 使用者目前條件 ===
+- 出發時間：${appState.startTime}｜交通偏好：${appState.transportMode}
+- 關注重點：${appState.aiFocus}
+- 目前已選行程：${currentPlanText}
+
+=== 檢索知識庫片段 (RAG Context) ===
+${contextBlocks}
+
+=== 使用者提問 ===
+${query}`;
+    }
+
+    function synthesizeLocalAdvisorReport(query, focus, hits, timeline, hasApiKey) {
+      const orderedHits = [...hits].sort((a, b) => a.spot.order - b.spot.order);
+      const primaryAreas = [...new Set(orderedHits.map(h => h.spot.area))];
+      const hasSunsetRequest = /黃昏|夕陽|日落|傍晚|下午/.test(query);
+      const hasNightRequest = /夜景|晚上|點燈/.test(query);
+      const focusLabelMap = {
+        photo: '攝影構圖與光影時段優先',
+        story: '劇情集數回顧與情感動線',
+        food: '周邊美食與週邊採買順路',
+        relaxed: '輕鬆步行與低幹擾禮儀'
+      };
+
+      const routeLine = orderedHits.map(h => h.spot.name).join(' → ');
+      const estStaySum = orderedHits.reduce((acc, h) => acc + h.spot.stayMin, 0);
+
+      let timingTip = `依您目前的出發設定（${appState.startTime}），建議由西往東推進「${routeLine}」，純停留時間約需 ${formatDurationLabel(estStaySum)}（不含車程）。`;
+      if (hasSunsetRequest) {
+        timingTip = `偵測到您想拍攝日落光影：務必將「七里濱海岸」或「片瀨海岸西濱」安排在行程倒數第二站（日落前 45 分鐘抵達），才能拍到江之島剪影與金黃海面！`;
+      } else if (hasNightRequest) {
+        timingTip = `偵測到您偏好夜景與燈光氛圍：推薦將「橫濱港未來・萬國橋」或「藤澤站北口廣場」安排於日落後藍調時段（約 17:15–18:30）。`;
+      }
+
+      const spotBullets = orderedHits.map(h => {
+        const s = h.spot;
+        if (focus === 'photo') {
+          return `<li><strong>${s.name}（${s.area}）</strong>：${s.photoGuide}</li>`;
+        }
+        if (focus === 'food') {
+          return `<li><strong>${s.name}（${s.area}）</strong>：${s.foodAndGoods}</li>`;
+        }
+        if (focus === 'relaxed') {
+          return `<li><strong>${s.name}（${s.area}）</strong>：${s.etiquette}</li>`;
+        }
+        return `<li><strong>${s.name}（${s.episodes}）</strong>：${s.sceneDetail}</li>`;
+      }).join('');
+
+      const foodPairings = orderedHits
+        .slice(0, 3)
+        .map(h => `<li><strong>${h.spot.area}補給</strong>：${h.spot.foodAndGoods}</li>`)
+        .join('');
+
+      const etiquetteAlerts = orderedHits
+        .map(h => `<li><strong>${h.spot.name}</strong>：${h.spot.etiquette}</li>`)
+        .join('');
+
+      const keyNotice = hasApiKey
+        ? `<p class="helper-text key-notice-callout">已偵測到您填入選填 API Key：受限於預覽沙盒無法對外發送網路請求，本報告由內建離線 RAG 知識庫即時生成；下方「RAG Prompt 資料包」已備妥完整 Context，可直接複製至您的本機端或外部模型環境呼叫。</p>`
+        : '';
+
+      return {
+        modeText: hasApiKey ? '離線 RAG 生成＋Prompt 已封裝' : '離線 RAG 知識庫生成',
+        html: `
+          ${keyNotice}
+          <h4>動線總評與最佳時段策略（${focusLabelMap[focus] || '綜合推薦'}）</h4>
+          <p>本次共檢索出 <strong>${orderedHits.length} 處</strong>高度相關聖地（涵蓋 ${primaryAreas.join('、')}）。${timingTip}</p>
+          <p><strong>建議串聯順序：</strong>${routeLine}</p>
+          <h4>依您偏好的重點操作指南</h4>
+          <ul>${spotBullets}</ul>
+          <h4>順路美食與週邊補給</h4>
+          <ul>${foodPairings}</ul>
+          <h4>必守禮儀與現場提醒</h4>
+          <ul>${etiquetteAlerts}</ul>
+        `
+      };
+    }
+
+    function renderAdvisorOutput(reportObj, hits, promptPackText) {
+      const hitsEl = document.getElementById('rag-hits-container');
+      const reportEl = document.getElementById('advisor-report-container');
+      const badgeEl = document.getElementById('advisor-mode-badge');
+      const promptEl = document.getElementById('rag-prompt-preview');
+
+      if (badgeEl && reportObj) badgeEl.textContent = reportObj.modeText;
+
+      if (hitsEl) {
+        hitsEl.innerHTML = hits.map((h, i) => `
+          <div class="rag-hit-item">
+            <div>
+              <span class="tag">${String(i + 1).padStart(2, '0')} · ${h.spot.area}</span>
+              <strong class="inline-gap-start">${h.spot.name}</strong>
+              <span class="helper-text inline-gap-start">(${h.spot.episodes})</span>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="addSpotFromRag('${h.spot.id}')">
+              ${appState.selectedIds.includes(h.spot.id) ? '✓ 已在行程' : '＋ 加入行程'}
+            </button>
+          </div>
+        `).join('');
+      }
+
+      if (reportEl && reportObj) {
+        reportEl.innerHTML = reportObj.html;
+      }
+
+      if (promptEl) {
+        promptEl.textContent = promptPackText;
+      }
+    }
+
+    function renderAll() {
+      const timeline = computeTimeline();
+      renderKpis(timeline);
+      renderCorridorMap();
+      renderExplorer();
+      renderTimeline(timeline);
+    }
+
+    // --- Event Handlers (all hoisted function declarations) ---
+
+    function setMapScope(scope) {
+      appState.mapScope = scope;
+      const allBtn = document.getElementById('map-scope-all');
+      const shonanBtn = document.getElementById('map-scope-shonan');
+      if (allBtn) allBtn.classList.toggle('active', scope === 'all');
+      if (shonanBtn) shonanBtn.classList.toggle('active', scope === 'shonan');
+      renderCorridorMap();
+      persistState();
+    }
+
+    function scrollToExplorer() {
+      const el = document.getElementById('explorer-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setAreaFilter(area) {
+      appState.areaFilter = area;
+      renderCorridorMap();
+      renderExplorer();
+      persistState();
+    }
+
+    function setSeriesFilter(series) {
+      appState.seriesFilter = series;
+      renderExplorer();
+      persistState();
+    }
+
+    function onSearchInput(val) {
+      appState.searchKeyword = val;
+      renderExplorer();
+      persistState();
+    }
+
+    function resetExplorerFilters() {
+      appState.areaFilter = 'all';
+      appState.seriesFilter = 'all';
+      appState.searchKeyword = '';
+      renderCorridorMap();
+      renderExplorer();
+      persistState();
+    }
+
+    function toggleSpotSelection(id) {
+      const idx = appState.selectedIds.indexOf(id);
+      if (idx === -1) {
+        appState.selectedIds.push(id);
+      } else {
+        appState.selectedIds.splice(idx, 1);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function addSpotFromRag(id) {
+      if (!appState.selectedIds.includes(id)) {
+        appState.selectedIds.push(id);
+      }
+      renderAll();
+      // Refresh RAG hit buttons without losing query
+      runRagAdvisor();
+    }
+
+    function toggleSpotDetail(id) {
+      const idx = appState.expandedIds.indexOf(id);
+      if (idx === -1) {
+        appState.expandedIds.push(id);
+      } else {
+        appState.expandedIds.splice(idx, 1);
+      }
+      renderExplorer();
+      persistState();
+    }
+
+    function loadPreset(presetKey) {
+      const presets = {
+        'classic-day': ['fujisawa-library', 'fujisawa-dennys', 'enoshima-bridge', 'enoshima-aquarium', 'shichirigahama-beach', 'kamakura-kokomae'],
+        'half-sea': ['enoshima-bridge', 'enoshima-shrine', 'shichirigahama-beach', 'kamakura-kokomae'],
+        'uni-final': ['fujisawa-jr-north', 'fujisawa-civic-hall', 'yokohama-uni', 'yokohama-redbrick', 'yokohama-minatomirai']
+      };
+      if (presets[presetKey]) {
+        appState.selectedIds = [...presets[presetKey]];
+        appState.customDurations = {};
+        if (presetKey === 'half-sea') appState.startTime = '13:30';
+        else if (presetKey === 'uni-final') appState.startTime = '11:00';
+        else appState.startTime = '09:00';
+        renderAll();
+        showPlannerFeedback(`已載入預設路線（共 ${appState.selectedIds.length} 處聖地），可自由增減停留時間。`);
+        persistState();
+      }
+    }
+
+    function onStartTimeChange(val) {
+      appState.startTime = val || '09:00';
+      const timeline = computeTimeline();
+      renderKpis(timeline);
+      renderTimeline(timeline);
+      persistState();
+    }
+
+    function onTransportChange(val) {
+      appState.transportMode = val;
+      const timeline = computeTimeline();
+      renderKpis(timeline);
+      renderTimeline(timeline);
+      persistState();
+    }
+
+    function onPaceChange(val) {
+      appState.paceFactor = val;
+      const timeline = computeTimeline();
+      renderKpis(timeline);
+      renderTimeline(timeline);
+      persistState();
+    }
+
+    function adjustStopDuration(id, delta) {
+      const spot = getSpotById(id);
+      if (!spot) return;
+      const current = getStopStayMinutes(spot);
+      appState.customDurations[id] = Math.max(10, Math.min(180, current + delta));
+      const timeline = computeTimeline();
+      renderKpis(timeline);
+      renderTimeline(timeline);
+      persistState();
+    }
+
+    function showPlannerFeedback(msg) {
+      const fb = document.getElementById('planner-feedback');
+      if (!fb) return;
+      fb.textContent = msg;
+      fb.classList.add('is-visible');
+    }
+
+    function buildExportText() {
+      const timeline = computeTimeline();
+      if (!timeline.entries.length) return '';
+      const modeName = {
+        enoden: '江之電＋鐵道轉乘（のりおりくん）',
+        jr: 'JR／小田急快速移動',
+        walk: '海岸慢活散步＋電車'
+      }[appState.transportMode] || '江之電＋鐵道轉乘';
+
+      const lines = [
+        `【青春豬頭少年 聖地巡禮行程表與拍照手冊】`,
+        `出發時間：${appState.startTime}｜預計結束：${timeline.endTime}`,
+        `交通偏好：${modeName}｜總計：${timeline.entries.length} 處聖地（約 ${formatDurationLabel(timeline.totalDuration)}）`,
+        `==================================================`
+      ];
+
+      timeline.entries.forEach(item => {
+        if (item.transitFromPrev > 0) {
+          lines.push(`  ↓ ${item.transitLabel}`);
+        }
+        lines.push(`${String(item.index).padStart(2, '0')}. [${item.arrive}–${item.depart}] ${item.spot.name}（${item.spot.area}｜停留 ${item.stay} 分）`);
+        lines.push(`    日文地名：${item.spot.jpName}｜交通：${item.spot.station}`);
+        lines.push(`    對應集數：${item.spot.episodes}`);
+        lines.push(`    拍照取景：${item.spot.photoGuide}`);
+        lines.push(`    美食週邊：${item.spot.foodAndGoods}`);
+        lines.push(`    注意事項：${item.spot.etiquette}`);
+        lines.push('');
+      });
+      return lines.join('\n');
+    }
+
+    async function copyItineraryText() {
+      const txt = buildExportText();
+      if (!txt) {
+        showPlannerFeedback('目前尚未選擇任何景點，請先於知識庫勾選景點。');
+        return;
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(txt);
+        }
+        showPlannerFeedback('已複製完整行程與拍照手冊到剪貼簿！');
+      } catch (e) {
+        showPlannerFeedback('已產生行程文字；若剪貼簿受限請改用「匯出文字檔 (.txt)」。');
+      }
+    }
+
+    function exportItineraryFile() {
+      const txt = buildExportText();
+      if (!txt) {
+        showPlannerFeedback('目前尚未選擇任何景點，請先勾選景點再匯出。');
+        return;
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: txt,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'aobuta_pilgrimage_plan.txt'
+        });
+        showPlannerFeedback('已匯出行程與拍照手冊（aobuta_pilgrimage_plan.txt）！');
+      } else {
+        showPlannerFeedback('已組裝完成，請點擊「複製行程與拍照手冊」保存文字內容。');
+      }
+    }
+
+    function clearItineraryWithConfirm(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再次點擊確認清空';
+        btn.classList.add('btn-danger-armed');
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = '清空已選行程';
+            btn.classList.remove('btn-danger-armed');
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '清空已選行程';
+      btn.classList.remove('btn-danger-armed');
+      appState.selectedIds = [];
+      appState.customDurations = {};
+      renderAll();
+      showPlannerFeedback('已清空所有行程景點。');
+      persistState();
+    }
+
+    function fillAiPreset(preset) {
+      const qEl = document.getElementById('ai-question');
+      const focusEl = document.getElementById('ai-focus');
+      if (!qEl) return;
+      if (preset === 'afternoon-sunset') {
+        qEl.value = `我只有下午 4 小時，想從藤澤出發拍七里濱黃昏海景、鎌倉高校前平交道跟江之島，晚餐想吃當地吻仔魚料理，怎麼走最順？`;
+        appState.aiFocus = 'photo';
+      } else if (preset === 'mai-sakuta') {
+        qEl.value = `想重溫 TV 1期與《懷夢美少女》裡咲太、麻衣與翔子的核心名場景，從藤澤圖書館、Denny's 到七里濱要注意哪些禮儀？`;
+        appState.aiFocus = 'story';
+      } else if (preset === 'yokohama-2026') {
+        qEl.value = `剛看完 2026 年完結編《青春豬頭少年不會夢到摯友》，想在橫濱市區巡禮大學生編的金澤八景與港未來萬國橋夜景，請給美食與拍照建議！`;
+        appState.aiFocus = 'photo';
+      }
+      appState.aiQuestion = qEl.value;
+      if (focusEl) focusEl.value = appState.aiFocus;
+      runRagAdvisor();
+    }
+
+    function onAiFocusChange(val) {
+      appState.aiFocus = val;
+      persistState();
+    }
+
+    function runRagAdvisor() {
+      const qEl = document.getElementById('ai-question');
+      const focusEl = document.getElementById('ai-focus');
+      const keyEl = document.getElementById('ai-api-key');
+      const query = qEl ? qEl.value.trim() : appState.aiQuestion;
+      const focus = focusEl ? focusEl.value : appState.aiFocus;
+      const hasApiKey = Boolean(keyEl && keyEl.value.trim().length > 0);
+
+      appState.aiQuestion = query || `請推薦經典湘南一日聖地巡禮路線與拍照建議`;
+      appState.aiFocus = focus;
+
+      const hits = retrieveKnowledgeSpots(appState.aiQuestion, focus, 5);
+      const timeline = computeTimeline();
+      const promptPack = buildRagPromptPackage(appState.aiQuestion, hits, timeline);
+      const report = synthesizeLocalAdvisorReport(appState.aiQuestion, focus, hits, timeline, hasApiKey);
+
+      appState.lastReport = { query: appState.aiQuestion, focus };
+      renderAdvisorOutput(report, hits, promptPack);
+      persistState();
+    }
+
+    async function copyRagPrompt() {
+      const promptEl = document.getElementById('rag-prompt-preview');
+      const statusEl = document.getElementById('rag-copy-status');
+      if (!promptEl) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(promptEl.textContent || '');
+        }
+        if (statusEl) statusEl.textContent = '已複製 RAG Prompt！';
+      } catch (e) {
+        if (statusEl) statusEl.textContent = '請手動選取上方文字複製';
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.selectedIds)) appState.selectedIds = saved.selectedIds;
+            if (saved.areaFilter) appState.areaFilter = saved.areaFilter;
+            if (saved.seriesFilter) appState.seriesFilter = saved.seriesFilter;
+            if (typeof saved.searchKeyword === 'string') appState.searchKeyword = saved.searchKeyword;
+            if (Array.isArray(saved.expandedIds)) appState.expandedIds = saved.expandedIds;
+            if (saved.mapScope) appState.mapScope = saved.mapScope;
+            if (saved.startTime) appState.startTime = saved.startTime;
+            if (saved.transportMode) appState.transportMode = saved.transportMode;
+            if (saved.paceFactor) appState.paceFactor = saved.paceFactor;
+            if (saved.customDurations && typeof saved.customDurations === 'object') appState.customDurations = saved.customDurations;
+            if (typeof saved.aiQuestion === 'string') appState.aiQuestion = saved.aiQuestion;
+            if (saved.aiFocus) appState.aiFocus = saved.aiFocus;
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      const qEl = document.getElementById('ai-question');
+      if (qEl) qEl.value = appState.aiQuestion;
+      const focusEl = document.getElementById('ai-focus');
+      if (focusEl) focusEl.value = appState.aiFocus;
+
+      const allBtn = document.getElementById('map-scope-all');
+      const shonanBtn = document.getElementById('map-scope-shonan');
+      if (allBtn) allBtn.classList.toggle('active', appState.mapScope === 'all');
+      if (shonanBtn) shonanBtn.classList.toggle('active', appState.mapScope === 'shonan');
+
+      renderAll();
+      runRagAdvisor();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
